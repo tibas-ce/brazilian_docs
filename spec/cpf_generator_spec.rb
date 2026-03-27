@@ -29,12 +29,14 @@ RSpec.describe BrazilianDocs::CPF::Generator do
         end
       end
 
-      it "não modifica o resultado após geração" do
+      it "retorna um CPF imutável" do
         cpf = described_class.generate(formatted: false)
-        copy = cpf.dup
 
-        expect(cpf).not_to eq(copy)
-        expect(copy.length).to eq(11)
+        expect(cpf.frozen?).to be true
+
+        expect {
+          cpf << "123"
+        }.to raise_error(FrozenError)
       end
     end
 
