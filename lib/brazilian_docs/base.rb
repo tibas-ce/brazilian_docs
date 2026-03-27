@@ -20,5 +20,14 @@ module BrazilianDocs
       # Senão => 11 - resto
       remainer < 2 ? 0 : 11 - remainer
     end
+
+    # Método de class
+    class << self
+      def calculate_verifier(base_digits, weights)
+        sum = base_digits.zip(weights).map { |digit, weight| digit * weight }.sum
+        remainder = sum % 11
+        remainder < 2 ? 0 : 11 - remainder
+      end
+    end
   end
 end
