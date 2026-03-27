@@ -5,11 +5,16 @@ require "bundler/setup"
 # Assim, todos os módulos, classes e métodos da biblioteca ficam acessíveis dentro dos testes.
 require "brazilian_docs"
 
+# carregar arquivos de support automaticamente
+Dir[File.join(__dir__, "support/**/*.rb")].sort.each { |f| require f }
 
 # Configurações globais do RSpec.
 RSpec.configure do |config|
   # Configura formato de saída dos testes para documentation
   config.default_formatter = 'doc'
+
+  # Inclui o módulo CPFHelper no contexto do RSpec, permitindo chamar métodos auxiliares (ex: valid_cpf?) diretamente nos testes sem precisar referenciar o módulo explicitamente
+  config.include CPFHelper
 
   # Armazena o estado dos testes (ex.: exemplos que falharam) no arquivo .rspec_status.
   # Isso permite rodar novamente apenas os testes que falharam usando:
